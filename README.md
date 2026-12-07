@@ -56,6 +56,26 @@ For joint-space motion, this example adds five degrees to the last joint.
 python examples/move_joint.py --execute
 ```
 
+For a synchronized joint demonstration, joints 1 and 3 complete one 15-degree
+peak-to-peak cycle in four seconds while joints 2 and 4 complete four cycles in
+the same interval. The preview is safe to inspect because it only prints the
+generated URScript.
+
+```bash
+python examples/synchronized_joint_cycles.py --print-script
+python examples/synchronized_joint_cycles.py --sim --once --execute
+python examples/synchronized_joint_cycles.py --sim --execute
+python examples/synchronized_joint_cycles.py --sim --stop
+```
+
+The first execution runs one four-second timed joint path. The second runs that
+path continuously. Press **Ctrl+C** in the same terminal, or use the third
+command from another terminal, to end it. The
+standalone [URScript file](examples/synchronized_joint_cycles.script) can also
+be pasted into a PolyScope **Script** node and saved as part of a `.urp`
+program, which keeps the motion in the simulator after the Python process
+exits.
+
 Stop the simulator with `docker compose stop ursim`.
 
 ### PolyScope X 10.12.1 option
